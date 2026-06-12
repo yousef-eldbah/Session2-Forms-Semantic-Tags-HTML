@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 02 — Forms & Semantic HTML5 | Mindloop Academy</title>
+<meta name="description" content="Bilingual (English/Arabic) reference for Session 2 of the Front-End path: HTML forms, input types, select & optgroup, and semantic HTML5 layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#13121d;
+    --surface:#1b1a29;
+    --surface-2:#23223a;
+    --border:#33324a;
+    --border-soft:#2a2940;
+    --text:#ece9f7;
+    --text-dim:#9a96b8;
+    --text-faint:#6d6a8a;
+    --pink:#ff7aa8;
+    --amber:#ffcb6b;
+    --green:#9ece6a;
+    --cyan:#7dcfff;
+    --purple:#c4a6ff;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --font-ar:'Tajawal',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.7;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  .shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;}
+  @media (max-width:880px){
+    .shell{grid-template-columns:1fr;}
+    .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border-soft);}
+  }
+
+  .sidebar{
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+    background:var(--surface);border-right:1px solid var(--border-soft);
+    padding:1.5rem 0;
+  }
+  .sidebar-head{padding:0 1.25rem 1.25rem;border-bottom:1px solid var(--border-soft);margin-bottom:.75rem;}
+  .sidebar-head .dots{display:flex;gap:6px;margin-bottom:1rem;}
+  .sidebar-head .dot{width:10px;height:10px;border-radius:50%;}
+  .dot.r{background:#ff6167;}
+  .dot.y{background:#ffbd2e;}
+  .dot.g{background:#27c93f;}
+  .sidebar-head .folder{font-family:var(--font-mono);font-size:13px;color:var(--text-dim);letter-spacing:.02em;}
+  .sidebar-head .folder span{color:var(--cyan);}
+  nav.tree{padding:.25rem .5rem;}
+  nav.tree a{
+    display:flex;align-items:baseline;gap:.6rem;
+    padding:.45rem .75rem;border-radius:6px;color:var(--text-dim);
+    font-family:var(--font-mono);font-size:12.5px;line-height:1.5;
+    text-decoration:none;transition:background .15s,color .15s;
+  }
+  nav.tree a:hover{background:var(--surface-2);color:var(--text);}
+  nav.tree a .fname{color:var(--text-faint);flex-shrink:0;}
+  nav.tree a:hover .fname{color:var(--text-dim);}
+  nav.tree a .flabel{font-family:var(--font-body);font-size:12.5px;color:inherit;opacity:.85;}
+  nav.tree .group-label{
+    font-family:var(--font-mono);font-size:11px;text-transform:uppercase;
+    letter-spacing:.12em;color:var(--text-faint);padding:1rem .75rem .35rem;
+  }
+
+  main{padding:0;}
+  .container{max-width:760px;margin:0 auto;padding:0 1.5rem;}
+
+  .hero{border-bottom:1px solid var(--border-soft);padding:3.5rem 0 3rem;}
+  .window-bar{display:flex;align-items:center;gap:8px;margin-bottom:2rem;}
+  .window-bar .dot{width:11px;height:11px;border-radius:50%;}
+  .window-bar .path{margin-left:.75rem;font-family:var(--font-mono);font-size:12.5px;color:var(--text-faint);}
+  .eyebrow{font-family:var(--font-mono);font-size:12.5px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.75rem;}
+  h1.title{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.01em;margin-bottom:1rem;}
+  h1.title .accent{color:var(--pink);}
+  .lead{color:var(--text-dim);font-size:1.05rem;max-width:38rem;margin-bottom:.75rem;}
+  .lead.ar{font-family:var(--font-ar);direction:rtl;text-align:right;font-size:1.05rem;}
+  .track-line{font-family:var(--font-mono);font-size:12.5px;color:var(--text-faint);margin-top:1.5rem;padding-top:1.5rem;border-top:1px dashed var(--border);}
+  .track-line .seg{color:var(--amber);}
+
+  .instructor{margin-top:1.75rem;display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;padding:1rem 1.25rem;}
+  .avatar{width:46px;height:46px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:var(--pink);font-size:1.05rem;flex-shrink:0;}
+  .instructor .who{flex:1;}
+  .instructor .name{font-weight:600;font-size:.98rem;}
+  .instructor .role{color:var(--text-dim);font-size:.85rem;}
+  .instructor .links{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .instructor .links a{font-family:var(--font-mono);font-size:11.5px;border:1px solid var(--border);border-radius:6px;padding:.35rem .6rem;color:var(--text-dim);white-space:nowrap;}
+  .instructor .links a:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none;}
+  @media (max-width:560px){.instructor{flex-wrap:wrap;}.instructor .links{width:100%;}}
+
+  section.topic{border-bottom:1px solid var(--border-soft);padding:3rem 0;scroll-margin-top:1.5rem;}
+  section.topic:last-of-type{border-bottom:none;}
+  .topic-head{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem;flex-wrap:wrap;}
+  .tag-chip{font-family:var(--font-mono);font-size:.95rem;font-weight:500;background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:.3rem .6rem;color:var(--text);}
+  .tag-chip .p{color:var(--text-faint);}
+  .tag-chip .t{color:var(--pink);}
+  .tag-chip.concept .t{color:var(--cyan);}
+  .topic-num{font-family:var(--font-mono);font-size:12px;color:var(--text-faint);letter-spacing:.08em;}
+  h2.topic-title{font-family:var(--font-display);font-weight:700;font-size:1.55rem;line-height:1.3;margin-bottom:1.15rem;}
+  .topic-body p{margin-bottom:.85rem;color:var(--text);}
+  .topic-body ul{margin:.5rem 0 .9rem 1.25rem;color:var(--text);}
+  .topic-body ul li{margin-bottom:.4rem;}
+  .topic-body strong{color:var(--text);font-weight:600;}
+  .topic-body code{font-family:var(--font-mono);font-size:.85em;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:.05rem .35rem;color:var(--amber);}
+
+  .divider-ar{display:flex;align-items:center;gap:.75rem;margin:1.6rem 0 1.2rem;}
+  .divider-ar::after{content:"";flex:1;height:1px;background:var(--border-soft);}
+  .divider-ar .lbl{font-family:var(--font-ar);font-size:.85rem;color:var(--purple);border:1px solid var(--border);border-radius:6px;padding:.25rem .65rem;}
+
+  .ar-block{direction:rtl;text-align:right;font-family:var(--font-ar);font-size:1.02rem;}
+  .ar-block p{margin-bottom:.85rem;color:var(--text);}
+  .ar-block ul{margin:.5rem 1.25rem .9rem 0;color:var(--text);}
+  .ar-block ul li{margin-bottom:.4rem;}
+  .ar-block strong{color:var(--purple);font-weight:700;}
+  .ar-block code{font-family:var(--font-mono);direction:ltr;display:inline-block;font-size:.82em;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:.05rem .35rem;color:var(--amber);}
+
+  .code-box{margin-top:1.4rem;background:var(--surface);border:1px solid var(--border-soft);border-radius:10px;overflow:hidden;}
+  .code-box .cb-head{display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;border-bottom:1px solid var(--border-soft);font-family:var(--font-mono);font-size:11.5px;color:var(--text-faint);}
+  .code-box .cb-head .dot{width:8px;height:8px;border-radius:50%;}
+  .code-box pre{margin:0;padding:1rem 1.1rem;overflow-x:auto;font-family:var(--font-mono);font-size:.82rem;line-height:1.65;color:var(--text);}
+  .tg{color:var(--pink);}
+  .at{color:var(--amber);}
+  .vl{color:var(--green);}
+  .pn{color:var(--text-faint);}
+  .cm{color:var(--text-faint);font-style:italic;}
+  .tx{color:var(--text);}
+
+  /* reference table */
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:1.2rem 0;}
+  .ref-grid .v{border:1px solid var(--border-soft);border-radius:8px;padding:.7rem .8rem;background:var(--surface);font-family:var(--font-mono);font-size:.8rem;}
+  .ref-grid .v .k{color:var(--amber);}
+  .ref-grid .v .out{color:var(--text-dim);margin-top:.35rem;display:block;font-family:var(--font-body);}
+
+  /* tool cards */
+  .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;margin:1.3rem 0;}
+  .tool-card{border:1px solid var(--border-soft);border-radius:10px;background:var(--surface);padding:.9rem 1rem;}
+  .tool-card .n{font-family:var(--font-mono);font-size:.75rem;color:var(--green);margin-bottom:.3rem;}
+  .tool-card .t{font-weight:600;font-size:.95rem;margin-bottom:.3rem;}
+  .tool-card .d{font-size:.82rem;color:var(--text-dim);}
+  .tool-card .d.ar{font-family:var(--font-ar);direction:rtl;text-align:right;font-size:.85rem;}
+  .tool-card a{font-family:var(--font-mono);font-size:.75rem;}
+
+  /* layout diagram */
+  .layout-demo{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;gap:6px;border:1px solid var(--border-soft);border-radius:10px;padding:10px;background:var(--surface);font-family:var(--font-mono);font-size:.78rem;margin:1.3rem 0;}
+  .layout-demo .cell{border:1px solid var(--border);border-radius:6px;padding:.6rem;text-align:center;background:var(--surface-2);color:var(--text-dim);}
+  .layout-demo .cell .t{color:var(--pink);}
+  .layout-demo .header{grid-column:1/3;}
+  .layout-demo .nav{grid-column:1/3;}
+  .layout-demo .main{grid-column:1/2;display:flex;flex-direction:column;gap:6px;}
+  .layout-demo .main .inner{border:1px dashed var(--border);border-radius:6px;padding:.4rem;font-size:.72rem;}
+  .layout-demo .aside{grid-column:2/3;}
+  .layout-demo .footer{grid-column:1/3;}
+
+  /* interview Q&A */
+  .qa{border:1px solid var(--border-soft);border-radius:10px;background:var(--surface);padding:1rem 1.2rem;margin-bottom:.8rem;}
+  .qa .q{font-weight:600;font-size:.95rem;margin-bottom:.45rem;}
+  .qa .q .qtag{font-family:var(--font-mono);color:var(--green);margin-right:.4rem;}
+  .qa .a{font-size:.9rem;color:var(--text-dim);}
+  .qa.ar{direction:rtl;text-align:right;}
+  .qa.ar .q .qtag{margin-right:0;margin-left:.4rem;}
+  .qa.ar .q,.qa.ar .a{font-family:var(--font-ar);}
+  .qa.ar .a code,.qa .a code{font-family:var(--font-mono);direction:ltr;display:inline-block;font-size:.82em;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:.05rem .35rem;color:var(--amber);}
+
+  /* assignment */
+  .assignment{background:var(--surface);border:1px solid var(--border-soft);border-radius:12px;padding:1.5rem 1.6rem;margin-top:1rem;}
+  .assignment h3{font-family:var(--font-display);font-size:1.05rem;margin-bottom:.7rem;color:var(--amber);}
+  .assignment h3.ar{font-family:var(--font-ar);direction:rtl;text-align:right;}
+  .checklist{list-style:none;margin:0;padding:0;}
+  .checklist li{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.65rem;font-size:.92rem;}
+  .checklist.ar li{direction:rtl;text-align:right;font-family:var(--font-ar);font-size:.95rem;flex-direction:row-reverse;}
+  .checklist li .box{flex-shrink:0;margin-top:.18rem;width:14px;height:14px;border:1px solid var(--border);border-radius:3px;background:var(--surface-2);}
+
+  footer{padding:3rem 0 4rem;text-align:center;}
+  footer .sig{font-family:var(--font-mono);font-size:.8rem;color:var(--text-faint);margin-bottom:1.2rem;}
+  footer .sig .accent{color:var(--pink);}
+  footer .flinks{display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+  footer .flinks a{font-family:var(--font-mono);font-size:12px;border:1px solid var(--border);border-radius:6px;padding:.4rem .8rem;color:var(--text-dim);}
+  footer .flinks a:hover{border-color:var(--cyan);color:var(--cyan);text-decoration:none;}
+  footer .copy{font-size:.8rem;color:var(--text-faint);}
+
+  @media (max-width:880px){
+    .sidebar nav.tree{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.25rem;padding:.5rem .75rem 1rem;}
+    nav.tree a{flex-shrink:0;}
+    nav.tree .group-label{display:none;}
+    .sidebar-head{padding-bottom:.75rem;margin-bottom:0;}
+    .layout-demo{grid-template-columns:1fr;}
+    .layout-demo .header,.layout-demo .nav,.layout-demo .main,.layout-demo .aside,.layout-demo .footer{grid-column:1/2;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===================== SIDEBAR / FILE TREE ===================== -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="folder"><span>front-end</span>/session-02/</div>
+    </div>
+    <nav class="tree">
+      <div class="group-label">Concepts</div>
+      <a href="#study-tips"><span class="fname">00</span><span class="flabel">Study tips & tools</span></a>
+      <a href="#comments"><span class="fname">01</span><span class="flabel">Comments</span></a>
+
+      <div class="group-label">Forms</div>
+      <a href="#form-basics"><span class="fname">02</span><span class="flabel">form & attributes</span></a>
+      <a href="#text-inputs"><span class="fname">03</span><span class="flabel">Text-type inputs</span></a>
+      <a href="#checkbox-radio"><span class="fname">04</span><span class="flabel">checkbox vs radio</span></a>
+      <a href="#select-optgroup"><span class="fname">05</span><span class="flabel">select & optgroup</span></a>
+      <a href="#textarea-fieldset"><span class="fname">06</span><span class="flabel">textarea & fieldset</span></a>
+      <a href="#validation"><span class="fname">07</span><span class="flabel">validation attrs</span></a>
+      <a href="#buttons"><span class="fname">08</span><span class="flabel">buttons</span></a>
+
+      <div class="group-label">Semantic HTML5</div>
+      <a href="#semantic"><span class="fname">09</span><span class="flabel">page layout</span></a>
+
+      <div class="group-label">Practice</div>
+      <a href="#interview"><span class="fname">10</span><span class="flabel">interview questions</span></a>
+
+      <div class="group-label">Homework</div>
+      <a href="#assignment"><span class="fname">★</span><span class="flabel">Assignment 2</span></a>
+    </nav>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main>
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="window-bar">
+          <span class="dot" style="background:#ff6167"></span>
+          <span class="dot" style="background:#ffbd2e"></span>
+          <span class="dot" style="background:#27c93f"></span>
+          <span class="path">session-02.html — Front-End / React (12 × 3h)</span>
+        </div>
+        <div class="eyebrow">Mindloop Academy — Front-End Track</div>
+        <h1 class="title">Session 02 — Forms <span class="accent">&amp; Semantic HTML5</span></h1>
+        <p class="lead">Everything from session two: how to build real HTML forms — inputs, selects, checkboxes, validation — and how to structure a whole page using semantic HTML5 tags. English first, Arabic underneath each topic.</p>
+        <p class="lead ar">كل ما تم شرحه في الجلسة الثانية: إزاي تبني فورمز HTML حقيقية — Inputs، Select، Checkboxes، Validation — وإزاي تبني هيكل الصفحة كلها باستخدام تاجات HTML5 الدلالية (Semantic). الشرح الإنجليزي أولاً ثم العربي تحت كل موضوع.</p>
+
+        <div class="instructor">
+          <div class="avatar">YE</div>
+          <div class="who">
+            <div class="name">Yousef Eldbah</div>
+            <div class="role">Full-Stack Developer · Instructor, Mindloop Academy</div>
+          </div>
+          <div class="links">
+            <a href="https://www.linkedin.com/in/yousef-eldbah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://www.facebook.com/p/Mindloop-Academy-61561250038443/" target="_blank" rel="noopener">Mindloop Academy ↗</a>
+          </div>
+        </div>
+
+        <div class="track-line">Track: <span class="seg">Front-End → React</span> · 12 sessions × 3 hours · this page covers <span class="seg">Session 02</span></div>
+      </section>
+
+      <!-- ============ 00 STUDY TIPS & TOOLS ============ -->
+      <section class="topic" id="study-tips">
+        <div class="topic-head">
+          <span class="tag-chip concept"><span class="p">//</span> study-tips</span>
+          <span class="topic-num">TOPIC 00</span>
+        </div>
+        <h2 class="topic-title">How to actually study this code</h2>
+        <div class="topic-body">
+          <ul>
+            <li>Open the code in an editor like <strong>VS Code</strong> instead of just reading it on paper or in a PDF.</li>
+            <li>Break it down piece by piece — inputs, buttons, file uploads — and understand each one on its own.</li>
+            <li>Experiment: change values, add a <code>placeholder</code>, change colors, then ask yourself <strong>"what does this actually do?"</strong></li>
+            <li>Say it out loud — explain each line to yourself as if teaching someone else.</li>
+            <li>Make sure you can explain the difference between <code>text</code>, <code>number</code>, <code>email</code>, <code>password</code>, and <code>date</code> inputs.</li>
+            <li>Know <code>required</code>, <code>readonly</code>, and <code>disabled</code> — and when each one is the right choice.</li>
+            <li><code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> are for organizing related fields into groups.</li>
+          </ul>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <ul>
+            <li>افتح الكود في محرر مثل <strong>VS Code</strong> بدل ما تقرأه بس من ورقة أو PDF.</li>
+            <li>قسّم الكود لأجزاء — إدخالات (Inputs)، أزرار، رفع ملفات — وفهم كل جزء لوحده.</li>
+            <li>جرّب بنفسك: غيّر القيم، ضيف <code>placeholder</code>، عدّل الألوان، واسأل نفسك <strong>"ده بيعمل إيه؟"</strong></li>
+            <li>اشرح لنفسك بصوت عالي، حتى لو ما كان فيه أحد بيسمعك.</li>
+            <li>لازم تكون فاهم الفرق بين <code>text</code>, <code>number</code>, <code>email</code>, <code>password</code>, <code>date</code>.</li>
+            <li>افهم <code>required</code>, <code>readonly</code>, <code>disabled</code> وإمتى تستخدم كل واحدة.</li>
+            <li><code>&lt;fieldset&gt;</code> و <code>&lt;legend&gt;</code> لتنظيم البيانات المرتبطة ببعض في مجموعة واحدة.</li>
+          </ul>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool-card">
+            <div class="n">REFERENCE</div>
+            <div class="t">W3Schools</div>
+            <div class="d">From here until the end of CSS, this should be your go-to companion for every new tag and property.</div>
+            <div class="d ar">من دلوقتي لحد ما نخلص CSS، خليه صاحبك الصدوق اللي بتزود معلوماتك منه.</div>
+            <p style="margin-top:.5rem;"><a href="https://www.w3schools.com/" target="_blank" rel="noopener">w3schools.com ↗</a></p>
+          </div>
+          <div class="tool-card">
+            <div class="n">BROWSER SUPPORT</div>
+            <div class="t">Can I Use</div>
+            <div class="d">Before relying on a newer HTML/CSS feature, check which browsers actually support it.</div>
+            <div class="d ar">قبل ما تعتمد على خاصية HTML/CSS جديدة، شوف هل المتصفحات بتدعمها ولا لسه.</div>
+            <p style="margin-top:.5rem;"><a href="https://caniuse.com/" target="_blank" rel="noopener">caniuse.com ↗</a></p>
+          </div>
+          <div class="tool-card">
+            <div class="n">EDITOR</div>
+            <div class="t">VS Code</div>
+            <div class="d">Use <code>Ctrl+R</code> / live-reload or extensions like Live Server so saved changes refresh instantly in the browser.</div>
+            <div class="d ar">استخدم Live Server أو إضافات الـ refresh التلقائي عشان أي تعديل تحفظه يظهر فورًا في المتصفح.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 01 COMMENTS ============ -->
+      <section class="topic" id="comments">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;!--</span> <span class="t">comment</span> <span class="p">--&gt;</span></span>
+          <span class="topic-num">TOPIC 01</span>
+        </div>
+        <h2 class="topic-title">Comments in HTML</h2>
+        <div class="topic-body">
+          <p>HTML comments are written as <code>&lt;!-- comment text --&gt;</code>. The browser never displays them on the page — they only exist in the source code.</p>
+          <p>Use comments to leave notes for yourself or teammates, explain why a block of code exists, or temporarily "turn off" a section without deleting it.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p>تعليقات HTML تُكتب بالشكل <code>&lt;!-- نص التعليق --&gt;</code>. المتصفح أبدًا ما يعرضها على الصفحة — موجودة فقط في الكود المصدري.</p>
+          <p>تُستخدم الكومنتات لكتابة ملاحظات لنفسك أو لزملائك، شرح سبب وجود جزء من الكود، أو "تعطيل" جزء مؤقتًا من غير حذفه.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--text-faint)"></span> comment syntax</div>
+          <pre><span class="cm">&lt;!-- This is a comment, it won't show in the browser --&gt;</span>
+<span class="pn">&lt;</span><span class="tg">p</span><span class="pn">&gt;</span><span class="tx">This text is visible.</span><span class="pn">&lt;/</span><span class="tg">p</span><span class="pn">&gt;</span>
+<span class="cm">&lt;!-- &lt;p&gt;This paragraph is "commented out" and hidden&lt;/p&gt; --&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 02 FORM BASICS ============ -->
+      <section class="topic" id="form-basics">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">form</span><span class="p">&gt;</span></span>
+          <span class="topic-num">TOPIC 02</span>
+        </div>
+        <h2 class="topic-title">The &lt;form&gt; element &amp; its key attributes</h2>
+        <div class="topic-body">
+          <p><code>&lt;form&gt;</code> wraps a group of inputs that collect data from the user, and is meant to send that data somewhere — usually to a server.</p>
+          <ul>
+            <li><code>action</code> — the URL the form data is sent to.</li>
+            <li><code>method</code> — <code>GET</code> or <code>POST</code>, how the data is sent.</li>
+          </ul>
+          <p>At this stage there's no back-end yet, so <code>action</code> and <code>method</code> can be left out for now. What matters most right now is every input having a <strong><code>name</code></strong> (so its value can later be sent and identified), an <strong><code>id</code></strong> (so a <code>&lt;label&gt;</code> can point to it with <code>for</code>), and a connected <code>&lt;label&gt;</code> for accessibility.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p><code>&lt;form&gt;</code> بتلف مجموعة من الـ Inputs اللي بتجمع بيانات من المستخدم، والهدف منها إن البيانات دي تُرسل لمكان ما — غالبًا سيرفر.</p>
+          <ul>
+            <li><code>action</code> — اللينك اللي تُرسل له بيانات الفورم.</li>
+            <li><code>method</code> — طريقة الإرسال: <code>GET</code> أو <code>POST</code>.</li>
+          </ul>
+          <p>في المرحلة الحالية مفيش باك إند، فممكن نسيب <code>action</code> و <code>method</code> من غير ما نحددهم. الأهم دلوقتي إن كل input يكون له <strong><code>name</code></strong> (عشان قيمته تُرسل وتُعرف لاحقًا)، و<strong><code>id</code></strong> (عشان <code>&lt;label&gt;</code> يقدر يربط معاه بـ <code>for</code>)، و<code>&lt;label&gt;</code> مرتبط به لتحسين الـ Accessibility.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--pink)"></span> the smallest possible form</div>
+          <pre><span class="pn">&lt;</span><span class="tg">form</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"firstName"</span><span class="pn">&gt;</span><span class="tx">First name:</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"text"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"firstName"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"firstName"</span><span class="pn">&gt;</span>
+
+  <span class="pn">&lt;</span><span class="tg">button</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"submit"</span><span class="pn">&gt;</span><span class="tx">Submit</span><span class="pn">&lt;/</span><span class="tg">button</span><span class="pn">&gt;</span>
+<span class="pn">&lt;/</span><span class="tg">form</span><span class="pn">&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 03 TEXT-TYPE INPUTS ============ -->
+      <section class="topic" id="text-inputs">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">input</span><span class="p"> type="..."&gt;</span></span>
+          <span class="topic-num">TOPIC 03</span>
+        </div>
+        <h2 class="topic-title">Text-style inputs: text, email, password, number, date, color</h2>
+        <div class="topic-body">
+          <p>The <code>&lt;input&gt;</code> tag is the workhorse of forms. Its <code>type</code> attribute changes both its behavior and the UI the browser gives you for free — no extra code needed.</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="v"><span class="k">type="text"</span><span class="out">A normal single-line text field.</span></div>
+          <div class="v"><span class="k">type="email"</span><span class="out">Browser checks it looks like an email before submitting.</span></div>
+          <div class="v"><span class="k">type="password"</span><span class="out">Masks each character as it's typed.</span></div>
+          <div class="v"><span class="k">type="number"</span><span class="out">Numeric keypad on mobile, up/down stepper.</span></div>
+          <div class="v"><span class="k">type="date"</span><span class="out">Opens a date picker.</span></div>
+          <div class="v"><span class="k">type="color"</span><span class="out">Opens a color picker swatch.</span></div>
+          <div class="v"><span class="k">type="file"</span><span class="out">Lets the user pick a file from their device.</span></div>
+        </div>
+
+        <div class="topic-body">
+          <p>For <code>type="file"</code>, two extra attributes are worth knowing: <code>accept</code> limits which file types show up (e.g. <code>accept="image/*, .pdf"</code> only shows images and PDFs), and <code>multiple</code> allows selecting more than one file at once.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p>تاج <code>&lt;input&gt;</code> هو أهم عنصر في الفورمز، والخاصية <code>type</code> بتغيّر شكله وسلوكه — والمتصفح بيوفر لك واجهة مناسبة جاهزة من غير أي كود إضافي.</p>
+          <ul>
+            <li><code>text</code> — حقل نص عادي سطر واحد.</li>
+            <li><code>email</code> — المتصفح بيتأكد إن الشكل يشبه إيميل قبل الإرسال.</li>
+            <li><code>password</code> — يخفي كل حرف بمجرد كتابته.</li>
+            <li><code>number</code> — لوحة أرقام في الموبايل، وأسهم زيادة/تقليل.</li>
+            <li><code>date</code> — بيفتح Date Picker لاختيار التاريخ.</li>
+            <li><code>color</code> — بيفتح لوحة اختيار ألوان.</li>
+            <li><code>file</code> — يسمح للمستخدم يرفع ملف من جهازه.</li>
+          </ul>
+          <p>بالنسبة لـ <code>type="file"</code>: الخاصية <code>accept</code> بتحدد نوع الملفات اللي تظهر (مثلًا <code>accept="image/*, .pdf"</code> يعرض الصور والـ PDF فقط)، و<code>multiple</code> تسمح برفع أكتر من ملف مرة واحدة.</p>
+          <p>لو احتجت تعرف هل خاصية معينة مدعومة في المتصفحات أم لا، رجّع لموقع <strong>Can I Use</strong>.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--cyan)"></span> a few input types in action</div>
+          <pre><span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"email"</span><span class="pn">&gt;</span><span class="tx">Email:</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"email"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"email"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"email"</span><span class="pn"> </span><span class="at">required</span><span class="pn">&gt;</span>
+
+<span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"cv"</span><span class="pn">&gt;</span><span class="tx">Upload your CV:</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"file"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"cv"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"userCv"</span><span class="pn"> </span><span class="at">accept</span><span class="pn">=</span><span class="vl">"image/*, .pdf"</span><span class="pn"> </span><span class="at">multiple</span><span class="pn">&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 04 CHECKBOX VS RADIO ============ -->
+      <section class="topic" id="checkbox-radio">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">input</span><span class="p"> type="checkbox" / "radio"&gt;</span></span>
+          <span class="topic-num">TOPIC 04</span>
+        </div>
+        <h2 class="topic-title">Checkbox vs radio — choosing one or many</h2>
+        <div class="topic-body">
+          <p>Use <code>type="checkbox"</code> when the user can select <strong>zero, one, or several</strong> options — e.g. "which courses are you interested in?". Each checkbox usually has its own <code>name</code> (or a shared array-style name) and its own <code>id</code>.</p>
+          <p>Use <code>type="radio"</code> when the user must pick <strong>exactly one</strong> option out of a set — e.g. "Male / Female". All radio buttons in the same group must share the <strong>same <code>name</code></strong> — that's what groups them together so only one can be selected. Each still needs its own unique <code>id</code> so its <code>&lt;label&gt;</code> can point to it.</p>
+          <p>Both can use the <code>checked</code> attribute to be selected by default.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p>استخدم <code>type="checkbox"</code> لما يكون المستخدم يقدر يختار <strong>صفر أو واحد أو أكتر</strong> من خيار — مثل "أنت مهتم بأي كورسات؟". كل checkbox عادة له <code>name</code> خاص بيه (أو نفس الاسم بصيغة Array) و<code>id</code> خاص بيه.</p>
+          <p>استخدم <code>type="radio"</code> لما يكون المستخدم لازم يختار <strong>خيار واحد فقط</strong> من مجموعة — مثل "Male / Female". كل أزرار الراديو في نفس المجموعة لازم يكون عندها <strong>نفس <code>name</code></strong> — وده اللي يجمعهم في مجموعة واحدة بحيث يتحدد خيار واحد فقط. كل واحد لسه لازم يكون له <code>id</code> فريد عشان <code>&lt;label&gt;</code> يرتبط بيه.</p>
+          <p>الخاصية <code>checked</code> تستخدم في الحالتين لتحديد خيار مختار بشكل افتراضي.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--green)"></span> checkboxes (many) vs radio (one)</div>
+          <pre><span class="cm">&lt;!-- checkboxes: can select more than one --&gt;</span>
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"checkbox"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"html"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"courses"</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"html"</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"html"</span><span class="pn">&gt;</span><span class="tx">HTML</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"checkbox"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"css"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"courses"</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"css"</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"css"</span><span class="pn">&gt;</span><span class="tx">CSS</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+
+<span class="cm">&lt;!-- radio: only one can be selected, same "name" --&gt;</span>
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"radio"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"gender-male"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"gender"</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"male"</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"gender-male"</span><span class="pn">&gt;</span><span class="tx">Male</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"radio"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"gender-female"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"gender"</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"female"</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"gender-female"</span><span class="pn">&gt;</span><span class="tx">Female</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 05 SELECT & OPTGROUP ============ -->
+      <section class="topic" id="select-optgroup">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">select</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="t">optgroup</span><span class="p">&gt;</span></span>
+          <span class="topic-num">TOPIC 05</span>
+        </div>
+        <h2 class="topic-title">Dropdowns: select, option &amp; optgroup</h2>
+        <div class="topic-body">
+          <p><code>&lt;select&gt;</code> creates a dropdown list. Each choice inside it is an <code>&lt;option&gt;</code>, with a <code>value</code> (sent to the server) and visible text (shown to the user) — these can be different.</p>
+          <p>A disabled, pre-selected empty option (<code>&lt;option value="" selected disabled&gt;Select your country&lt;/option&gt;</code>) is a common pattern for a placeholder-style prompt.</p>
+          <p><code>&lt;optgroup label="..."&gt;</code> groups related <code>&lt;option&gt;</code>s under a shared, non-selectable heading inside the dropdown — for example, grouping car models under "Toyota" and "BMW" group labels.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p><code>&lt;select&gt;</code> بتعمل قائمة منسدلة (Dropdown). كل اختيار داخلها هو <code>&lt;option&gt;</code> وله <code>value</code> (اللي يُرسل للسيرفر) ونص ظاهر للمستخدم — وممكن يكونوا مختلفين عن بعض.</p>
+          <p>خيار فاضي ومُعطّل ومُحدد افتراضيًا (<code>&lt;option value="" selected disabled&gt;اختر بلدك&lt;/option&gt;</code>) طريقة شائعة لعمل نص توضيحي (Placeholder) للقائمة.</p>
+          <p><code>&lt;optgroup label="..."&gt;</code> بتجمع مجموعة <code>&lt;option&gt;</code> مرتبطة ببعضها تحت عنوان مشترك غير قابل للاختيار — مثلاً تجميع موديلات عربيات تحت مجموعة "Toyota" ومجموعة "BMW".</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--amber)"></span> select with optgroup — grouping car models</div>
+          <pre><span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"car"</span><span class="pn">&gt;</span><span class="tx">Car model:</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">select</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"car"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"car"</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;</span><span class="tg">option</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">""</span><span class="pn"> </span><span class="at">selected</span><span class="pn"> </span><span class="at">disabled</span><span class="pn">&gt;</span><span class="tx">Select a model</span><span class="pn">&lt;/</span><span class="tg">option</span><span class="pn">&gt;</span>
+
+  <span class="pn">&lt;</span><span class="tg">optgroup</span><span class="pn"> </span><span class="at">label</span><span class="pn">=</span><span class="vl">"Toyota"</span><span class="pn">&gt;</span>
+    <span class="pn">&lt;</span><span class="tg">option</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"corolla"</span><span class="pn">&gt;</span><span class="tx">Corolla</span><span class="pn">&lt;/</span><span class="tg">option</span><span class="pn">&gt;</span>
+    <span class="pn">&lt;</span><span class="tg">option</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"camry"</span><span class="pn">&gt;</span><span class="tx">Camry</span><span class="pn">&lt;/</span><span class="tg">option</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;/</span><span class="tg">optgroup</span><span class="pn">&gt;</span>
+
+  <span class="pn">&lt;</span><span class="tg">optgroup</span><span class="pn"> </span><span class="at">label</span><span class="pn">=</span><span class="vl">"BMW"</span><span class="pn">&gt;</span>
+    <span class="pn">&lt;</span><span class="tg">option</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"series3"</span><span class="pn">&gt;</span><span class="tx">3 Series</span><span class="pn">&lt;/</span><span class="tg">option</span><span class="pn">&gt;</span>
+    <span class="pn">&lt;</span><span class="tg">option</span><span class="pn"> </span><span class="at">value</span><span class="pn">=</span><span class="vl">"x5"</span><span class="pn">&gt;</span><span class="tx">X5</span><span class="pn">&lt;/</span><span class="tg">option</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;/</span><span class="tg">optgroup</span><span class="pn">&gt;</span>
+<span class="pn">&lt;/</span><span class="tg">select</span><span class="pn">&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 06 TEXTAREA & FIELDSET ============ -->
+      <section class="topic" id="textarea-fieldset">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">textarea</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="t">fieldset</span><span class="p">&gt;</span></span>
+          <span class="topic-num">TOPIC 06</span>
+        </div>
+        <h2 class="topic-title">Multi-line input &amp; grouping related fields</h2>
+        <div class="topic-body">
+          <p><code>&lt;textarea&gt;</code> is for input that's longer than one line — messages, bios, comments. <code>rows</code> and <code>cols</code> set its starting size, and like other inputs it supports <code>name</code>, <code>placeholder</code>, and <code>maxlength</code>.</p>
+          <p><code>&lt;fieldset&gt;</code> draws a box around a group of related fields, and <code>&lt;legend&gt;</code> gives that box a title — for example wrapping "First name", "Last name", "Age" and "Email" inside a fieldset titled <strong>"Personal Information"</strong>.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p><code>&lt;textarea&gt;</code> تُستخدم للنصوص الأطول من سطر واحد — رسايل، نبذة شخصية، تعليقات. الخاصيتين <code>rows</code> و <code>cols</code> بيحددوا الحجم المبدئي، وهي زي أي input تدعم <code>name</code> و <code>placeholder</code> و <code>maxlength</code>.</p>
+          <p><code>&lt;fieldset&gt;</code> بترسم صندوق حول مجموعة من الحقول المرتبطة ببعضها، و<code>&lt;legend&gt;</code> بتعطي عنوان للصندوق ده — مثلاً تجميع "First name" و"Last name" و"Age" و"Email" داخل fieldset عنوانه <strong>"Personal Information"</strong>.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--purple)"></span> fieldset + legend wrapping personal info</div>
+          <pre><span class="pn">&lt;</span><span class="tg">fieldset</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;</span><span class="tg">legend</span><span class="pn">&gt;</span><span class="tx">Personal Information</span><span class="pn">&lt;/</span><span class="tg">legend</span><span class="pn">&gt;</span>
+
+  <span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"firstName"</span><span class="pn">&gt;</span><span class="tx">First name:</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"text"</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"firstName"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"firstName"</span><span class="pn">&gt;</span>
+
+  <span class="pn">&lt;</span><span class="tg">label</span><span class="pn"> </span><span class="at">for</span><span class="pn">=</span><span class="vl">"bio"</span><span class="pn">&gt;</span><span class="tx">Bio:</span><span class="pn">&lt;/</span><span class="tg">label</span><span class="pn">&gt;</span>
+  <span class="pn">&lt;</span><span class="tg">textarea</span><span class="pn"> </span><span class="at">id</span><span class="pn">=</span><span class="vl">"bio"</span><span class="pn"> </span><span class="at">name</span><span class="pn">=</span><span class="vl">"bio"</span><span class="pn"> </span><span class="at">rows</span><span class="pn">=</span><span class="vl">"5"</span><span class="pn"> </span><span class="at">cols</span><span class="pn">=</span><span class="vl">"30"</span><span class="pn"> </span><span class="at">maxlength</span><span class="pn">=</span><span class="vl">"200"</span><span class="pn">&gt;&lt;/</span><span class="tg">textarea</span><span class="pn">&gt;</span>
+<span class="pn">&lt;/</span><span class="tg">fieldset</span><span class="pn">&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 07 VALIDATION ATTRIBUTES ============ -->
+      <section class="topic" id="validation">
+        <div class="topic-head">
+          <span class="tag-chip concept"><span class="p">//</span> attributes</span>
+          <span class="topic-num">TOPIC 07</span>
+        </div>
+        <h2 class="topic-title">Controlling input behavior</h2>
+        <div class="topic-body">
+          <p>A handful of attributes shape how an input behaves without any JavaScript at all:</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="v"><span class="k">required</span><span class="out">Form can't be submitted until this field has a value.</span></div>
+          <div class="v"><span class="k">readonly</span><span class="out">User can see and copy the value, but not edit it.</span></div>
+          <div class="v"><span class="k">disabled</span><span class="out">Field is fully inactive — not editable, and not submitted.</span></div>
+          <div class="v"><span class="k">placeholder</span><span class="out">Hint text shown inside an empty field.</span></div>
+          <div class="v"><span class="k">min / max</span><span class="out">Smallest/largest allowed value for numbers and dates.</span></div>
+          <div class="v"><span class="k">minlength / maxlength</span><span class="out">Smallest/largest allowed number of characters in text.</span></div>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p>مجموعة خصائص بسيطة بتتحكم في سلوك الـ input من غير ما تحتاج JavaScript:</p>
+          <ul>
+            <li><code>required</code> — الفورم ما يقدر يُرسل لحد ما الحقل ده يكون فيه قيمة.</li>
+            <li><code>readonly</code> — المستخدم يقدر يشوف وينسخ القيمة، بس ما يقدر يعدّلها.</li>
+            <li><code>disabled</code> — الحقل معطّل تمامًا — لا يُعدّل ولا يُرسل مع الفورم.</li>
+            <li><code>placeholder</code> — نص توضيحي يظهر داخل الحقل الفاضي.</li>
+            <li><code>min / max</code> — أصغر/أكبر قيمة مسموحة في الأرقام والتواريخ.</li>
+            <li><code>minlength / maxlength</code> — أقل/أكبر عدد أحرف مسموح في النصوص.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 08 BUTTONS ============ -->
+      <section class="topic" id="buttons">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">button</span><span class="p">&gt;</span></span>
+          <span class="topic-num">TOPIC 08</span>
+        </div>
+        <h2 class="topic-title">Submit, reset &amp; image buttons</h2>
+        <div class="topic-body">
+          <p><code>&lt;button type="submit"&gt;</code> sends the form's data. <code>&lt;button type="reset"&gt;</code> clears every field back to its initial value.</p>
+          <p>A button doesn't have to look like a button: <code>&lt;input type="image" src="..." alt="Submit"&gt;</code> acts exactly like a submit button, but renders as a clickable image instead — useful when a design calls for an icon or graphic as the submit action.</p>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p><code>&lt;button type="submit"&gt;</code> بيُرسل بيانات الفورم. <code>&lt;button type="reset"&gt;</code> بيرجّع كل الحقول لقيمتها الأصلية.</p>
+          <p>الزر مش لازم يكون شكله زر تقليدي: <code>&lt;input type="image" src="..." alt="Submit"&gt;</code> بيتصرف بالضبط زي زر الإرسال، بس شكله صورة قابلة للضغط — مفيد لو التصميم محتاج أيقونة أو صورة تكون هي زر الإرسال.</p>
+        </div>
+
+        <div class="code-box">
+          <div class="cb-head"><span class="dot" style="background:var(--pink)"></span> three ways to submit / reset</div>
+          <pre><span class="pn">&lt;</span><span class="tg">button</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"submit"</span><span class="pn">&gt;</span><span class="tx">Submit</span><span class="pn">&lt;/</span><span class="tg">button</span><span class="pn">&gt;</span>
+<span class="pn">&lt;</span><span class="tg">button</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"reset"</span><span class="pn">&gt;</span><span class="tx">Reset</span><span class="pn">&lt;/</span><span class="tg">button</span><span class="pn">&gt;</span>
+
+<span class="cm">&lt;!-- a submit button that's actually an image --&gt;</span>
+<span class="pn">&lt;</span><span class="tg">input</span><span class="pn"> </span><span class="at">type</span><span class="pn">=</span><span class="vl">"image"</span><span class="pn"> </span><span class="at">src</span><span class="pn">=</span><span class="vl">"submit-icon.png"</span><span class="pn"> </span><span class="at">alt</span><span class="pn">=</span><span class="vl">"Submit form"</span><span class="pn">&gt;</span></pre>
+        </div>
+      </section>
+
+      <!-- ============ 09 SEMANTIC HTML5 LAYOUT ============ -->
+      <section class="topic" id="semantic">
+        <div class="topic-head">
+          <span class="tag-chip"><span class="p">&lt;</span><span class="t">header</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="t">main</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="t">footer</span><span class="p">&gt;</span></span>
+          <span class="topic-num">TOPIC 09</span>
+        </div>
+        <h2 class="topic-title">Semantic HTML5 — giving structure meaning</h2>
+        <div class="topic-body">
+          <p>Before HTML5, every part of a page was usually just a <code>&lt;div&gt;</code> — a header div, a nav div, a footer div. Browsers, screen readers, and search engines couldn't tell those divs apart. <strong>Semantic HTML5 tags</strong> describe what a section of the page <em>is</em>, not just how it should look.</p>
+          <ul>
+            <li><code>&lt;header&gt;</code> — the top of the page or a section: logo, title, intro.</li>
+            <li><code>&lt;nav&gt;</code> — the block of navigation links.</li>
+            <li><code>&lt;main&gt;</code> — the primary content of the page (only one per page).</li>
+            <li><code>&lt;section&gt;</code> — a thematic group of content, often with its own heading.</li>
+            <li><code>&lt;article&gt;</code> — a self-contained, independent piece of content (a blog post, a product card) that could make sense on its own.</li>
+            <li><code>&lt;aside&gt;</code> — content related to, but separate from, the main content — like a sidebar.</li>
+            <li><code>&lt;footer&gt;</code> — the bottom of the page or a section: copyright, links, contact info.</li>
+          </ul>
+          <p>Using these correctly improves <strong>accessibility</strong> (screen readers can jump straight to "main content" or "navigation") and <strong>SEO</strong> (search engines better understand the page's structure).</p>
+        </div>
+
+        <div class="layout-demo">
+          <div class="cell header"><span class="t">&lt;header&gt;</span></div>
+          <div class="cell nav"><span class="t">&lt;nav&gt;</span></div>
+          <div class="cell main">
+            <div class="inner"><span class="t">&lt;section&gt;</span></div>
+            <div class="inner"><span class="t">&lt;article&gt;</span></div>
+          </div>
+          <div class="cell aside"><span class="t">&lt;aside&gt;</span><br>sidebar</div>
+          <div class="cell footer"><span class="t">&lt;footer&gt;</span></div>
+        </div>
+
+        <div class="divider-ar"><span class="lbl">الشرح بالعربي</span></div>
+        <div class="ar-block">
+          <p>قبل HTML5، كل جزء من الصفحة كان غالبًا <code>&lt;div&gt;</code> — div للهيدر، div للنافيجيشن، div للفوتر. المتصفحات وقارئات الشاشة ومحركات البحث ما كانوا يقدروا يفرّقوا بين هذه الـ divs. <strong>تاجات HTML5 الدلالية (Semantic)</strong> بتوصف <em>ماهية</em> جزء الصفحة، مش بس شكله.</p>
+          <ul>
+            <li><code>&lt;header&gt;</code> — أعلى الصفحة أو القسم: لوجو، عنوان، مقدمة.</li>
+            <li><code>&lt;nav&gt;</code> — مجموعة روابط التنقل (Navigation).</li>
+            <li><code>&lt;main&gt;</code> — المحتوى الأساسي للصفحة (عنصر واحد فقط لكل صفحة).</li>
+            <li><code>&lt;section&gt;</code> — مجموعة محتوى مرتبطة بموضوع واحد، وعادة لها عنوان خاص بها.</li>
+            <li><code>&lt;article&gt;</code> — محتوى مستقل بذاته (مقال، منشور، كارت منتج) يصح يُفهم لوحده.</li>
+            <li><code>&lt;aside&gt;</code> — محتوى مرتبط بالمحتوى الأساسي لكن منفصل عنه — زي الشريط الجانبي.</li>
+            <li><code>&lt;footer&gt;</code> — أسفل الصفحة أو القسم: حقوق النشر، روابط، بيانات التواصل.</li>
+          </ul>
+          <p>استخدامها بشكل صحيح يحسّن <strong>إمكانية الوصول (Accessibility)</strong> — قارئ الشاشة يقدر يروح مباشرة لـ "المحتوى الرئيسي" أو "التنقل" — وكذلك <strong>السيو (SEO)</strong>، لأن محركات البحث تفهم هيكل الصفحة بشكل أفضل.</p>
+        </div>
+      </section>
+
+      <!-- ============ 10 INTERVIEW QUESTIONS ============ -->
+      <section class="topic" id="interview">
+        <div class="topic-head">
+          <span class="tag-chip concept"><span class="p">//</span> interview</span>
+          <span class="topic-num">TOPIC 10</span>
+        </div>
+        <h2 class="topic-title">Quick interview-style questions to test yourself</h2>
+        <div class="topic-body">
+          <p>Try answering these out loud before checking the answer underneath. If you can explain it simply, you understand it.</p>
+        </div>
+
+        <div class="qa">
+          <div class="q"><span class="qtag">Q1</span>What's the difference between <code>type="checkbox"</code> and <code>type="radio"</code>?</div>
+          <div class="a">Checkboxes allow selecting zero or more options independently. Radio buttons sharing the same <code>name</code> form a group where only one can ever be selected.</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qtag">Q2</span>Why does every input need a matching <code>&lt;label&gt;</code>?</div>
+          <div class="a">It improves accessibility — screen readers announce the label when the input is focused, and clicking the label focuses/toggles the input. The connection is made with <code>for="id"</code> on the label matching the input's <code>id</code>.</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qtag">Q3</span>What's the difference between <code>readonly</code> and <code>disabled</code>?</div>
+          <div class="a"><code>readonly</code> still lets the user select/copy the value and the field is still submitted with the form. <code>disabled</code> makes the field completely inactive, and its value is never submitted.</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qtag">Q4</span>What does <code>&lt;optgroup&gt;</code> do, and can you select it?</div>
+          <div class="a">It groups related <code>&lt;option&gt;</code>s under a shared label inside a <code>&lt;select&gt;</code>. The group label itself is just a heading — it can't be selected as a value.</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qtag">Q5</span>Why use <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, and <code>&lt;article&gt;</code> instead of just <code>&lt;div&gt;</code> everywhere?</div>
+          <div class="a">Semantic tags communicate meaning to browsers, assistive tech, and search engines — improving accessibility and SEO — while a <code>&lt;div&gt;</code> communicates nothing about its purpose.</div>
+        </div>
+        <div class="qa">
+          <div class="q"><span class="qtag">Q6</span>Why does the <code>name</code> attribute matter for the back-end, separately from the <code>id</code>?</div>
+          <div class="a"><code>id</code> is mainly for the front-end (labels, CSS, JS) and must be unique on the page. <code>name</code> is what's sent to the server as the key for that field's value — without it, the field's data won't be submitted at all.</div>
+        </div>
+
+        <div class="divider-ar" style="margin-top:1.6rem;"><span class="lbl">نفس الأسئلة بالعربي</span></div>
+
+        <div class="qa ar">
+          <div class="q"><span class="qtag">س1</span>إيه الفرق بين <code>type="checkbox"</code> و <code>type="radio"</code>؟</div>
+          <div class="a">الـ Checkbox يسمح باختيار صفر أو أكتر من خيار بشكل مستقل. أزرار الراديو اللي عندها نفس <code>name</code> تكوّن مجموعة واحدة، يُختار منها خيار واحد فقط.</div>
+        </div>
+        <div class="qa ar">
+          <div class="q"><span class="qtag">س2</span>ليه كل input لازم يكون له <code>&lt;label&gt;</code> مرتبط بيه؟</div>
+          <div class="a">لتحسين إمكانية الوصول — قارئ الشاشة ينطق الـ label عند التركيز على الحقل، والضغط على الـ label يركّز/يفعّل الحقل. الربط يتم بـ <code>for="id"</code> في الـ label يطابق <code>id</code> الحقل.</div>
+        </div>
+        <div class="qa ar">
+          <div class="q"><span class="qtag">س3</span>إيه الفرق بين <code>readonly</code> و <code>disabled</code>؟</div>
+          <div class="a"><code>readonly</code> بيسمح بتحديد ونسخ القيمة، وقيمته تُرسل مع الفورم. <code>disabled</code> بيعطّل الحقل تمامًا، وقيمته لا تُرسل أبدًا.</div>
+        </div>
+        <div class="qa ar">
+          <div class="q"><span class="qtag">س4</span>إيه وظيفة <code>&lt;optgroup&gt;</code>، وهل يمكن اختياره؟</div>
+          <div class="a">يجمع مجموعة <code>&lt;option&gt;</code> تحت عنوان مشترك داخل <code>&lt;select&gt;</code>. العنوان نفسه عنصر تنظيمي فقط ولا يمكن اختياره كقيمة.</div>
+        </div>
+        <div class="qa ar">
+          <div class="q"><span class="qtag">س5</span>ليه نستخدم <code>&lt;main&gt;</code> و <code>&lt;section&gt;</code> و <code>&lt;article&gt;</code> بدل ما نستخدم <code>&lt;div&gt;</code> في كل مكان؟</div>
+          <div class="a">التاجات الدلالية تنقل معنى واضح للمتصفح وقارئات الشاشة ومحركات البحث، فتحسّن الـ Accessibility والـ SEO، بينما <code>&lt;div&gt;</code> لا يعبّر عن أي معنى لمحتواه.</div>
+        </div>
+        <div class="qa ar">
+          <div class="q"><span class="qtag">س6</span>ليه خاصية <code>name</code> مهمة للباك إند بشكل منفصل عن <code>id</code>؟</div>
+          <div class="a"><code>id</code> أساسًا للفرونت إند (labels, CSS, JS) ولازم يكون فريد في الصفحة. <code>name</code> هو اللي يُرسل للسيرفر كمفتاح لقيمة الحقل — من غيره، بيانات الحقل مش هتُرسل أصلًا.</div>
+        </div>
+      </section>
+
+      <!-- ============ ASSIGNMENT 2 ============ -->
+      <section class="topic" id="assignment">
+        <div class="topic-head">
+          <span class="tag-chip concept"><span class="p">//</span> assignment 2</span>
+          <span class="topic-num">HOMEWORK</span>
+        </div>
+        <h2 class="topic-title">Build a "Personal Data" form</h2>
+        <div class="topic-body">
+          <p>This time, the goal is to rebuild a reference form — not invent a new layout. Look closely at the reference, then match it field by field.</p>
+        </div>
+
+        <div class="assignment">
+          <h3>Checklist</h3>
+          <ul class="checklist">
+            <li><span class="box"></span> Wrap the whole thing in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> reading <strong>"Personal Data"</strong> — this box wasn't covered live, but it's explained in the shared PDF.</li>
+            <li><span class="box"></span> Build the <code>&lt;select&gt;</code> using <code>&lt;optgroup&gt;</code> — e.g. group car models under brand names like "Toyota" and "BMW" (search "optgroup" — it's simple).</li>
+            <li><span class="box"></span> The submit control should be <code>&lt;input type="image" src="..." alt="Submit"&gt;</code>, <strong>not</strong> a regular <code>&lt;button&gt;</code>.</li>
+            <li><span class="box"></span> Align every input and its <code>:</code> label in neat columns/rows, exactly like the reference layout — this is the fiddly part, take your time.</li>
+            <li><span class="box"></span> Double-check <code>for</code>, <code>name</code>, and <code>id</code> on every field: <code>for</code>/<code>id</code> connect label ↔ input for accessibility, and <code>name</code> is what the back-end will eventually read.</li>
+            <li><span class="box"></span> From here through CSS, use <a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a> as your reference for anything unfamiliar, and <a href="https://caniuse.com/" target="_blank" rel="noopener">Can I Use</a> to check browser support.</li>
+          </ul>
+        </div>
+
+        <div class="assignment" style="margin-top:1rem;">
+          <h3 class="ar">قائمة التسليم</h3>
+          <ul class="checklist ar">
+            <li><span class="box"></span> غلّف الفورم كله بـ <code>&lt;fieldset&gt;</code> وعنوانه <code>&lt;legend&gt;</code> = <strong>"Personal Data"</strong> — الصندوق ده ما أُخذ في المحاضرة، بس موضّح في الـ PDF المشترك.</li>
+            <li><span class="box"></span> اعمل <code>&lt;select&gt;</code> باستخدام <code>&lt;optgroup&gt;</code> — مثلًا تجميع موديلات عربيات تحت أسماء ماركات زي "Toyota" و"BMW" (ابحث عن "optgroup"، هي بسيطة جدًا).</li>
+            <li><span class="box"></span> زر الإرسال يكون <code>&lt;input type="image" src="..." alt="Submit"&gt;</code>، <strong>وليس</strong> <code>&lt;button&gt;</code> عادي.</li>
+            <li><span class="box"></span> اجعل كل input والـ <code>:</code> الخاص به في صفوف/أعمدة منظمة فوق بعض، تمامًا كما في الصورة المرجعية — ده الجزء الأصعب، خد وقتك فيه.</li>
+            <li><span class="box"></span> راجع <code>for</code> و <code>name</code> و <code>id</code> في كل حقل: <code>for</code>/<code>id</code> بيربطوا الـ label بالـ input لتحسين Accessibility، و<code>name</code> هو اللي الباك إند هيقرأه لاحقًا.</li>
+            <li><span class="box"></span> من دلوقتي لحد آخر CSS، استخدم <a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a> كمرجع لأي شيء غير مألوف، و<a href="https://caniuse.com/" target="_blank" rel="noopener">Can I Use</a> للتأكد من دعم المتصفحات.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="sig"><span class="accent">&lt;/</span>session-02<span class="accent">&gt;</span> — Mindloop Academy, Front-End → React track</div>
+        <div class="flinks">
+          <a href="https://www.linkedin.com/in/yousef-eldbah/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://www.facebook.com/p/Mindloop-Academy-61561250038443/" target="_blank" rel="noopener">Mindloop Academy on Facebook ↗</a>
+        </div>
+        <div class="copy">Yousef Eldbah · Full-Stack Developer</div>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
